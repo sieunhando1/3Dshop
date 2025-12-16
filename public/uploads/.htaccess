@@ -1,0 +1,14 @@
+# Allow access to uploaded files
+Options -Indexes
+
+# Allow specific file types
+<FilesMatch "\.(glb|gltf|jpg|jpeg|png|gif)$">
+    Order allow,deny
+    Allow from all
+</FilesMatch>
+
+# Deny access to PHP files
+<FilesMatch "\.php$">
+    Order deny,allow
+    Deny from all
+</FilesMatch>
